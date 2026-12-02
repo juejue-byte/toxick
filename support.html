@@ -4,29 +4,319 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>toxICK — Help &amp; Support</title>
+  <meta name="description" content="Frequently asked questions and in-page support contact form for the toxICK iOS app." />
   <meta name="theme-color" content="#FAF6F1" />
   <style>
-    :root { color-scheme: light; --bg: #FAF6F1; --card: #FFFFFF; --ink: #1D1A18; --muted: #5F5852; --border: #E5DCD0; --accent: #C8322B; --copper: #C75D38; }
+    :root {
+      color-scheme: light;
+      --bg: #FAF6F1;
+      --surface-warm: #F3ECE2;
+      --card: #FFFFFF;
+      --ink: #1D1A18;
+      --muted: #5F5852;
+      --border: #E5DCD0;
+      --accent: #C8322B;
+      --copper: #C75D38;
+      --success-bg: #EFF7F1;
+      --success-border: #B9DEC3;
+      --success-ink: #1D5C32;
+      --error-bg: #FDF2F1;
+      --error-border: #F2C0BC;
+      --error-ink: #9E231D;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-    nav { position: sticky; top: 0; z-index: 10; background: rgba(250, 246, 241, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
-    .nav-inner { max-width: 720px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
-    .brand { font-weight: 800; font-size: 19px; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(250, 246, 241, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-decoration: none;
+    }
     .brand span { color: var(--accent); }
-    .nav-links { display: flex; gap: 18px; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
     .nav-links a:hover { color: var(--ink); }
-    main { max-width: 720px; margin: 0 auto; padding: 36px 20px 64px; }
+
+    main { max-width: 740px; margin: 0 auto; padding: 36px 20px 64px; }
     header { margin-bottom: 28px; }
-    .eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; font-weight: 700; color: var(--copper); margin: 0 0 6px; }
-    h1 { font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 8px; }
-    .meta { color: var(--muted); font-size: 14px; margin: 0; }
-    section { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px 24px; margin-bottom: 16px; }
-    h2 { font-size: 18px; margin: 0 0 10px; }
-    p { margin: 0 0 10px; color: var(--muted); }
-    p:last-child { margin-bottom: 0; }
-    a { color: var(--copper); }
-    footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--copper);
+      margin: 0 0 6px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .meta { color: var(--muted); font-size: 14.5px; margin: 0; }
+    .meta a { color: var(--copper); font-weight: 600; text-decoration: none; }
+    .meta a:hover { text-decoration: underline; }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 30px 0 12px;
+    }
+    .section-heading h2 {
+      font-size: 20px;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+    .section-heading span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    details.faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+    details.faq-item[open] {
+      border-color: #D7C9B8;
+    }
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 20px;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--surface-warm);
+      color: var(--copper);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+    details.faq-item[open] summary::after {
+      content: "−";
+      background: var(--ink);
+      color: #FAF6F1;
+    }
+    .faq-body {
+      padding: 0 20px 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .faq-body p { margin: 0 0 10px; }
+    .faq-body p:last-child { margin-bottom: 0; }
+    .faq-body a { color: var(--copper); font-weight: 600; }
+
+    /* Contact Card */
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-top: 12px;
+    }
+    .contact-intro {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 600px) {
+      .form-row-two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .optional {
+      font-weight: 500;
+      color: var(--muted);
+    }
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      background: var(--card);
+      border-color: var(--copper);
+      box-shadow: 0 0 0 3px rgba(199, 93, 56, 0.16);
+    }
+    textarea {
+      min-height: 128px;
+      resize: vertical;
+    }
+    .field-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .submit-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .btn-submit {
+      appearance: none;
+      border: none;
+      background: var(--ink);
+      color: #FAF6F1;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-submit:hover { opacity: 0.92; }
+    .btn-submit:active { transform: scale(0.98); }
+    .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .status-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+    .status-banner.visible { display: block; }
+    .status-banner.success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-ink);
+    }
+    .status-banner.error {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-ink);
+    }
+    .ticket-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(29, 92, 50, 0.1);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--copper); font-weight: 600; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -35,47 +325,269 @@
       <a class="brand" href="./">tox<span>ICK</span></a>
       <div class="nav-links">
         <a href="./">Home</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
         <a href="./privacy.html">Privacy</a>
       </div>
     </div>
   </nav>
+
   <main>
     <header>
       <p class="eyebrow">toxICK</p>
       <h1>Help &amp; Support</h1>
-      <p class="meta">Frequently asked questions &middot; <a href="./privacy.html">Privacy Policy</a></p>
+      <p class="meta">
+        Quick answers below, or reach us directly using the
+        <a href="#contact">in-page contact form</a> &middot;
+        <a href="./privacy.html">Privacy Policy</a>
+      </p>
     </header>
 
-    <section>
-      <h2>Subscriptions &amp; Restore Purchases</h2>
-      <p>toxICK Pro is available as a Weekly or Annual auto-renewable subscription (Annual includes a 3-day free trial for eligible new subscribers). Both plans unlock the exact same Pro features.</p>
-      <p>To restore a previous purchase, open <strong>Profile &rarr; Restore purchases</strong> (or tap <strong>Restore</strong> on the paywall) while signed into the Apple Account used to subscribe.</p>
-      <p>To manage or cancel your subscription, visit your <a href="https://apps.apple.com/account/subscriptions">Apple Account Subscriptions</a> or go to iOS Settings &rarr; Apple Account &rarr; Subscriptions. For refunds, request directly through <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
-    </section>
+    <div class="section-heading" id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <span>7 topics</span>
+    </div>
 
-    <section>
-      <h2>History &amp; Quiz Retakes</h2>
-      <p>Your quiz history and daily check-ins stay on your device and do not sync across devices. You can retake the 18-question quiz once every 30 days; toxICK Pro does not change the 30-day cooldown.</p>
-    </section>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>How do toxICK Pro subscriptions &amp; the free trial work?</summary>
+        <div class="faq-body">
+          <p>toxICK Pro is available as a Weekly or Annual auto-renewable subscription. The Annual plan includes a 3-day free trial for eligible new subscribers. Both plans unlock the exact same Pro features, including the full archetype breakdown, all 21 toxic pairings, and complete check-in insights.</p>
+          <p>Subscriptions are billed through your Apple Account and renew automatically unless canceled at least 24 hours before the end of the current period.</p>
+        </div>
+      </details>
 
-    <section>
-      <h2>Community Scenarios &amp; Dilemmas</h2>
-      <p>All dating moments and weekly dilemmas are written editorially by toxICK—there is no public user posting or chat. Vote totals reflect community responses plus your own saved vote. If community counts appear unavailable, check your internet connection and pull to refresh.</p>
-    </section>
+      <details class="faq-item">
+        <summary>How do I restore a previous purchase?</summary>
+        <div class="faq-body">
+          <p>Open <strong>Profile &rarr; Settings (gear icon) &rarr; Restore purchases</strong>, or tap <strong>Restore</strong> on the paywall, while signed into the Apple Account used to subscribe.</p>
+          <p>If your subscription is still active on that Apple Account, Pro access restores immediately.</p>
+        </div>
+      </details>
 
-    <section>
-      <h2>Deleting Your Account &amp; Data</h2>
-      <p>Open <strong>Profile &rarr; Privacy &amp; support &rarr; Delete account and data</strong> inside the app to permanently remove your anonymous guest account, votes, app events, and local data. Remember to cancel any active Apple subscription separately in your Apple Account settings.</p>
-    </section>
+      <details class="faq-item">
+        <summary>How do I manage, cancel, or request a refund?</summary>
+        <div class="faq-body">
+          <p>Apple manages all App Store billing and cancellations. You can manage or cancel anytime at <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Apple Account Subscriptions</a> or in iOS <strong>Settings &rarr; Apple Account &rarr; Subscriptions</strong>.</p>
+          <p>To request a refund from Apple, visit <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</p>
+        </div>
+      </details>
 
-    <section>
+      <details class="faq-item">
+        <summary>Why can&rsquo;t I retake the quiz right away?</summary>
+        <div class="faq-body">
+          <p>You can retake the 18-question archetype quiz once every 30 days so you can see how your dating patterns actually evolve over time. toxICK Pro does not change the 30-day cooldown.</p>
+          <p>Your quiz results and history stay locally on your device and do not sync across devices.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do Daily Check-Ins and affirmations work?</summary>
+        <div class="faq-body">
+          <p>Each day you can complete a quick check-in to log your current mood, self-kindness, and pattern. Completing a check-in unlocks a fresh affirmation tailored to your archetype and keeps your daily streak moving.</p>
+          <p>Your check-in answers stay on your device and are not shared publicly.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do Community Scenarios &amp; Weekly Dilemmas work?</summary>
+        <div class="faq-body">
+          <p>All dating moments and weekly dilemmas are written editorially by toxICK&mdash;there is no public user posting, commenting, or chat. Vote totals reflect aggregated community responses plus your own saved vote.</p>
+          <p>If community counts look unavailable, check your internet connection and pull to refresh.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I delete my account and data?</summary>
+        <div class="faq-body">
+          <p>Inside the app, open <strong>Profile &rarr; Settings (gear icon) &rarr; Delete account and data</strong> to permanently remove your anonymous guest account, votes, app events, and local history.</p>
+          <p>Deleting the app alone does not delete your server-side guest account, and deleting your account does not cancel an active Apple subscription&mdash;cancel separately in your <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Apple Account settings</a>.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="section-heading" id="contact">
       <h2>Contact Support</h2>
-      <p>Need help with toxICK, subscriptions, or bug reports? Email <a href="mailto:mrallenjue@gmail.com">mrallenjue@gmail.com</a> and we&rsquo;ll get back to you.</p>
+      <span>In-page message</span>
+    </div>
+
+    <section class="contact-card" aria-labelledby="contact-heading">
+      <p class="contact-intro" id="contact-heading">
+        Still need help with toxICK, a subscription, a bug, or a privacy request? Send us a message directly below. Include a reply email if you&rsquo;d like us to follow up.
+      </p>
+
+      <form id="support-form" class="form-grid" novalidate>
+        <!-- Honeypot field for spam bots -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="form-row-two">
+          <div class="field">
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic" required>
+              <option value="subscription">Subscriptions &amp; billing</option>
+              <option value="restore">Restore purchases</option>
+              <option value="bug">Bug report</option>
+              <option value="privacy">Privacy &amp; data deletion</option>
+              <option value="general" selected>General question</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="reply-email">Your email <span class="optional">(optional, for a reply)</span></label>
+            <input
+              type="email"
+              id="reply-email"
+              name="replyEmail"
+              placeholder="you@example.com"
+              autocomplete="email"
+              maxlength="254"
+            />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="app-version">Device / iOS version <span class="optional">(optional)</span></label>
+          <input
+            type="text"
+            id="app-version"
+            name="appVersion"
+            placeholder="e.g. iPhone 16, iOS 18.4"
+            maxlength="64"
+          />
+        </div>
+
+        <div class="field">
+          <label for="message">How can we help?</label>
+          <textarea
+            id="message"
+            name="message"
+            minlength="10"
+            maxlength="2500"
+            required
+            placeholder="Describe what happened, what you expected, or how we can help..."
+          ></textarea>
+          <div class="field-meta">
+            <span>Minimum 10 characters</span>
+            <span id="char-count">0 / 2,500</span>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <p class="submit-note">Sent securely over HTTPS &middot; Never published publicly.</p>
+          <button type="submit" id="submit-btn" class="btn-submit">Send message</button>
+        </div>
+      </form>
+
+      <div id="form-status" class="status-banner" role="status" aria-live="polite"></div>
     </section>
 
     <footer>
-      &copy; 2026 Allen Jue &middot; <a href="./privacy.html">Privacy Policy</a> &middot; <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple Standard EULA)</a>
+      &copy; 2026 Allen Jue &middot;
+      <a href="./privacy.html">Privacy Policy</a> &middot;
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms of Use (Apple Standard EULA)</a>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      const ENDPOINT = "https://ukzzogvsxlfmzbisfzdz.supabase.co/functions/v1/submit-support";
+      const form = document.getElementById("support-form");
+      const messageEl = document.getElementById("message");
+      const charCountEl = document.getElementById("char-count");
+      const submitBtn = document.getElementById("submit-btn");
+      const statusEl = document.getElementById("form-status");
+
+      function updateCount() {
+        const len = messageEl.value.length;
+        charCountEl.textContent = len.toLocaleString() + " / 2,500";
+      }
+      messageEl.addEventListener("input", updateCount);
+      updateCount();
+
+      function showStatus(kind, html) {
+        statusEl.className = "status-banner visible " + kind;
+        statusEl.innerHTML = html;
+      }
+
+      function escapeHTML(str) {
+        return String(str).replace(/[&<>"']/g, function (ch) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+        });
+      }
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        statusEl.className = "status-banner";
+        statusEl.textContent = "";
+
+        const topic = document.getElementById("topic").value;
+        const replyEmail = document.getElementById("reply-email").value.trim();
+        const appVersion = document.getElementById("app-version").value.trim();
+        const message = messageEl.value.trim();
+        const website = document.getElementById("website").value;
+
+        if (message.length < 10) {
+          showStatus("error", "Please enter at least 10 characters so we have enough detail to help.");
+          messageEl.focus();
+          return;
+        }
+        if (replyEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyEmail)) {
+          showStatus("error", "Please enter a valid email address for a reply, or leave that field blank.");
+          document.getElementById("reply-email").focus();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending\u2026";
+
+        try {
+          const response = await fetch(ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              topic: topic,
+              replyEmail: replyEmail || null,
+              appVersion: appVersion || null,
+              message: message,
+              website: website
+            })
+          });
+
+          const data = await response.json().catch(function () { return {}; });
+          if (!response.ok || !data.ok) {
+            showStatus(
+              "error",
+              escapeHTML(data.error || "Could not send your message right now. Please try again in a moment.")
+            );
+            return;
+          }
+
+          const code = data.ticketCode ? escapeHTML(data.ticketCode) : "RECEIVED";
+          const followUp = replyEmail
+            ? " If a follow-up is needed, we&rsquo;ll reply to <strong>" + escapeHTML(replyEmail) + "</strong>."
+            : "";
+          showStatus(
+            "success",
+            "<strong>Message sent!</strong> Thanks for reaching out." +
+              followUp +
+              "<br /><span class=\"ticket-pill\">Reference: " + code + "</span>"
+          );
+          form.reset();
+          updateCount();
+        } catch (err) {
+          showStatus(
+            "error",
+            "Network error while sending your message. Please check your connection and try again."
+          );
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send message";
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
