@@ -239,13 +239,6 @@
       font-size: 12.5px;
       color: var(--muted);
     }
-    .hp-field {
-      position: absolute;
-      left: -9999px;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-    }
 
     .submit-row {
       display: flex;
@@ -296,16 +289,6 @@
       background: var(--error-bg);
       border: 1px solid var(--error-border);
       color: var(--error-ink);
-    }
-    .ticket-pill {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(29, 92, 50, 0.1);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      font-weight: 700;
     }
 
     footer {
@@ -376,7 +359,7 @@
       <details class="faq-item">
         <summary>Why can&rsquo;t I retake the quiz right away?</summary>
         <div class="faq-body">
-          <p>You can retake the 18-question archetype quiz once every 30 days so you can see how your dating patterns actually evolve over time. toxICK Pro does not change the 30-day cooldown.</p>
+          <p>You can retake the 9-question archetype quiz once every 30 days so you can see how your dating patterns actually evolve over time. toxICK Pro does not change the 30-day cooldown.</p>
           <p>Your quiz results and history stay locally on your device and do not sync across devices.</p>
         </div>
       </details>
@@ -384,7 +367,7 @@
       <details class="faq-item">
         <summary>How do Daily Check-Ins and affirmations work?</summary>
         <div class="faq-body">
-          <p>Open the <strong>Today</strong> tab to read today&rsquo;s line for your archetype and complete a quick 3-step check-in (mood, self-kindness, and pattern). Completing a check-in keeps your daily streak moving and feeds your Patterns Over Time trends in Profile.</p>
+          <p>Open the <strong>Today</strong> tab to read today&rsquo;s line for your archetype and complete a quick 3-step check-in (mood, self-kindness, and pattern). Completing a check-in keeps your daily streak moving and feeds your Patterns Over Time trends and live traits in Profile.</p>
           <p>Your check-in answers stay on your device and are not shared publicly.</p>
         </div>
       </details>
@@ -413,54 +396,65 @@
 
     <section class="contact-card" aria-labelledby="contact-heading">
       <p class="contact-intro" id="contact-heading">
-        Still need help with toxICK, a subscription, a bug, or a privacy request? Send us a message directly below. Include a reply email if you&rsquo;d like us to follow up.
+        Still need help with toxICK, a subscription, a bug, or a privacy request? Send a message below and we&rsquo;ll reply to your email soon.
       </p>
 
-      <form id="support-form" class="form-grid" novalidate>
-        <!-- Honeypot field for spam bots -->
-        <div class="hp-field" aria-hidden="true">
-          <label for="website">Website</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
-        </div>
+      <form id="support-form" class="form-grid" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="22474bc3-3b7b-4eb6-ac8c-f58f72166434" />
+        <input type="hidden" name="from_name" value="toxICK Support" />
+        <input type="hidden" name="app" value="toxICK (iOS)" />
+        <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
 
         <div class="form-row-two">
           <div class="field">
             <label for="topic">Topic</label>
             <select id="topic" name="topic" required>
-              <option value="subscription">Subscriptions &amp; billing</option>
-              <option value="restore">Restore purchases</option>
-              <option value="bug">Bug report</option>
-              <option value="privacy">Privacy &amp; data deletion</option>
-              <option value="general" selected>General question</option>
+              <option value="Subscriptions & Billing">Subscriptions &amp; billing</option>
+              <option value="Restore Purchases">Restore purchases</option>
+              <option value="Bug Report">Bug report</option>
+              <option value="Privacy & Data Deletion">Privacy &amp; data deletion</option>
+              <option value="General Question" selected>General question</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="reply-email">Your email <span class="optional">(optional, for a reply)</span></label>
+            <label for="email">Your email</label>
             <input
               type="email"
-              id="reply-email"
-              name="replyEmail"
+              id="email"
+              name="email"
               placeholder="you@example.com"
               autocomplete="email"
               maxlength="254"
+              required
             />
           </div>
         </div>
 
         <div class="field">
-          <label for="app-version">Device / iOS version <span class="optional">(optional)</span></label>
+          <label for="subject-input">Subject</label>
           <input
             type="text"
-            id="app-version"
-            name="appVersion"
+            id="subject-input"
+            placeholder="Brief summary of your question or issue"
+            maxlength="140"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="device-ios">Device / iOS version <span class="optional">(optional)</span></label>
+          <input
+            type="text"
+            id="device-ios"
+            name="device_ios"
             placeholder="e.g. iPhone 16, iOS 18.4"
             maxlength="64"
           />
         </div>
 
         <div class="field">
-          <label for="message">How can we help?</label>
+          <label for="message">Message</label>
           <textarea
             id="message"
             name="message"
@@ -476,8 +470,8 @@
         </div>
 
         <div class="submit-row">
-          <p class="submit-note">Sent securely over HTTPS &middot; Never published publicly.</p>
-          <button type="submit" id="submit-btn" class="btn-submit">Send message</button>
+          <p class="submit-note">Sent securely over HTTPS &middot; No account required.</p>
+          <button type="submit" id="submit-btn" class="btn-submit">Send Support Request</button>
         </div>
       </form>
 
@@ -493,8 +487,9 @@
 
   <script>
     (function () {
-      const ENDPOINT = "https://ukzzogvsxlfmzbisfzdz.supabase.co/functions/v1/submit-support";
       const form = document.getElementById("support-form");
+      const emailEl = document.getElementById("email");
+      const subjectEl = document.getElementById("subject-input");
       const messageEl = document.getElementById("message");
       const charCountEl = document.getElementById("char-count");
       const submitBtn = document.getElementById("submit-btn");
@@ -523,60 +518,57 @@
         statusEl.className = "status-banner";
         statusEl.textContent = "";
 
+        const email = emailEl.value.trim();
         const topic = document.getElementById("topic").value;
-        const replyEmail = document.getElementById("reply-email").value.trim();
-        const appVersion = document.getElementById("app-version").value.trim();
+        const summary = subjectEl.value.trim();
         const message = messageEl.value.trim();
-        const website = document.getElementById("website").value;
 
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showStatus("error", "Please enter a valid email address so we can reply.");
+          emailEl.focus();
+          return;
+        }
+        if (!summary) {
+          showStatus("error", "Please enter a brief subject for your question or issue.");
+          subjectEl.focus();
+          return;
+        }
         if (message.length < 10) {
           showStatus("error", "Please enter at least 10 characters so we have enough detail to help.");
           messageEl.focus();
-          return;
-        }
-        if (replyEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyEmail)) {
-          showStatus("error", "Please enter a valid email address for a reply, or leave that field blank.");
-          document.getElementById("reply-email").focus();
           return;
         }
 
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending\u2026";
 
-        try {
-          const response = await fetch(ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              topic: topic,
-              replyEmail: replyEmail || null,
-              appVersion: appVersion || null,
-              message: message,
-              website: website
-            })
-          });
+        const data = new FormData(form);
+        data.set("email", email);
+        data.append("replyto", email);
+        data.append("subject", "[toxICK] " + topic + ": " + summary);
 
-          const data = await response.json().catch(function () { return {}; });
-          if (!response.ok || !data.ok) {
+        try {
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            body: data,
+            headers: { "Accept": "application/json" }
+          });
+          const json = await res.json().catch(function () { return {}; });
+          if (res.ok && json.success) {
+            showStatus(
+              "success",
+              "<strong>Thanks &mdash; your message has been sent!</strong> We&rsquo;ll reply to <strong>" +
+                escapeHTML(email) +
+                "</strong> soon."
+            );
+            form.reset();
+            updateCount();
+          } else {
             showStatus(
               "error",
-              escapeHTML(data.error || "Could not send your message right now. Please try again in a moment.")
+              escapeHTML(json.message || "Could not send your message right now. Please try again in a moment.")
             );
-            return;
           }
-
-          const code = data.ticketCode ? escapeHTML(data.ticketCode) : "RECEIVED";
-          const followUp = replyEmail
-            ? " If a follow-up is needed, we&rsquo;ll reply to <strong>" + escapeHTML(replyEmail) + "</strong>."
-            : "";
-          showStatus(
-            "success",
-            "<strong>Message sent!</strong> Thanks for reaching out." +
-              followUp +
-              "<br /><span class=\"ticket-pill\">Reference: " + code + "</span>"
-          );
-          form.reset();
-          updateCount();
         } catch (err) {
           showStatus(
             "error",
@@ -584,7 +576,7 @@
           );
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = "Send message";
+          submitBtn.textContent = "Send Support Request";
         }
       });
     })();
